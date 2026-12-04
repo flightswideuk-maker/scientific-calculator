@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A modern scientific calculator with saved calculation history.">
+  <title>Scientific Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Scientific Calculator home">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-copy">
+          <strong>Calc<span>Lab</span></strong>
+          <small>SCIENTIFIC CALCULATOR</small>
+        </span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> Ready to calculate</div>
+    </header>
+
+    <section class="workspace" aria-label="Calculator workspace">
+      <section class="calculator-card" aria-label="Scientific calculator">
+        <div class="calculator-heading">
+          <div>
+            <p class="eyebrow">WORKSPACE</p>
+            <h1>Scientific Calculator</h1>
+          </div>
+          <button class="angle-toggle" id="angleToggle" type="button" aria-label="Toggle angle mode" aria-pressed="false">
+            <span class="angle-indicator"></span>
+            <span id="angleLabel">DEG</span>
+            <span class="toggle-arrows">↔</span>
+          </button>
+        </div>
+
+        <div class="display" aria-live="polite" aria-atomic="false">
+          <div class="display-meta">
+            <span id="displayMode">DEGREES</span>
+            <span id="memoryIndicator" class="memory-indicator" hidden>ANS STORED</span>
+          </div>
+          <div class="expression-line" id="equationDisplay"></div>
+          <div class="main-display" id="mainDisplay" aria-label="Current expression">0</div>
+          <div class="preview-line" id="previewDisplay">&nbsp;</div>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Calculator keys">
+          <button class="key key-function" type="button" data-value="sin(" aria-label="Sine">sin</button>
+          <button class="key key-function" type="button" data-value="cos(" aria-label="Cosine">cos</button>
+          <button class="key key-function" type="button" data-value="tan(" aria-label="Tangent">tan</button>
+          <button class="key key-function" type="button" data-value="log(" aria-label="Base ten logarithm">log</button>
+          <button class="key key-function" type="button" data-value="ln(" aria-label="Natural logarithm">ln</button>
+
+          <button class="key key-function" type="button" data-value="asin(" aria-label="Inverse sine">sin⁻¹</button>
+          <button class="key key-function" type="button" data-value="acos(" aria-label="Inverse cosine">cos⁻¹</button>
+          <button class="key key-function" type="button" data-value="atan(" aria-label="Inverse tangent">tan⁻¹</button>
+          <button class="key key-function" type="button" data-value="sqrt(" aria-label="Square root">√</button>
+          <button class="key key-function" type="button" data-value="abs(" aria-label="Absolute value">|x|</button>
+
+          <button class="key key-function" type="button" data-value="π" aria-label="Pi">π</button>
+          <button class="key key-function" type="button" data-value="e" aria-label="Euler's number">e</button>
+          <button class="key key-function" type="button" data-value="^2" aria-label="Square">x²</button>
+          <button class="key key-function" type="button" data-value="^" aria-label="Power">xʸ</button>
+          <button class="key key-function" type="button" data-value="!" aria-label="Factorial">n!</button>
+
+          <button class="key key-muted" type="button" data-value="(" aria-label="Open parenthesis">(</button>
+          <button class="key key-muted" type="button" data-value=")" aria-label="Close parenthesis">)</button>
+          <button class="key key-muted" type="button" data-value="%" aria-label="Modulo">mod</button>
+          <button class="key key-danger" type="button" data-action="delete" aria-label="Delete last character">⌫</button>
+          <button class="key key-danger" type="button" data-action="clear" aria-label="Clear all">AC</button>
+
+          <button class="key" type="button" data-value="7">7</button>
+          <button class="key" type="button" data-value="8">8</button>
+          <button class="key" type="button" data-value="9">9</button>
+          <button class="key key-operator" type="button" data-value="÷" aria-label="Divide">÷</button>
+          <button class="key key-operator" type="button" data-value="×" aria-label="Multiply">×</button>
+
+          <button class="key" type="button" data-value="4">4</button>
+          <button class="key" type="button" data-value="5">5</button>
+          <button class="key" type="button" data-value="6">6</button>
+          <button class="key key-operator" type="button" data-value="−" aria-label="Subtract">−</button>
+          <button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
+
+          <button class="key" type="button" data-value="1">1</button>
+          <button class="key" type="button" data-value="2">2</button>
+          <button class="key" type="button" data-value="3">3</button>
+          <button class="key key-muted" type="button" data-value="ANS" aria-label="Previous answer">ANS</button>
+          <button class="key key-equals" type="button" data-action="calculate" aria-label="Calculate">=</button>
+
+          <button class="key key-zero" type="button" data-value="0">0</button>
+          <button class="key" type="button" data-value=".">.</button>
+          <button class="key key-muted" type="button" data-action="negate" aria-label="Change sign">±</button>
+        </div>
+
+        <footer class="calculator-footer">
+          <span><kbd>Enter</kbd> calculate</span>
+          <span><kbd>Esc</kbd> clear</span>
+          <span><kbd>⌫</kbd> delete</span>
+        </footer>
+      </section>
+
+      <aside class="history-card" aria-label="Calculation history">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR SESSION</p>
+            <h2>History</h2>
+          </div>
+          <button class="icon-button" id="clearHistory" type="button" title="Clear history" aria-label="Clear history">⟲</button>
+        </div>
+        <p class="history-caption">Your recent calculations are saved to the database.</p>
+        <div class="history-status" id="historyStatus" role="status">Connecting to history…</div>
+        <div class="history-list" id="historyList">
+          <div class="empty-history">
+            <span class="history-empty-icon">↗</span>
+            <strong>No calculations yet</strong>
+            <span>Your results will appear here.</span>
+          </div>
+        </div>
+        <div class="history-footer">
+          <span class="database-dot"></span>
+          <span>Persistent history</span>
+          <span class="history-limit">LATEST 50</span>
+        </div>
+      </aside>
+    </section>
+
+    <p class="page-footer">Built for quick calculations <span>•</span> Results are saved when the PHP/MySQL backend is configured.</p>
+  </main>
+</body>
+</html>
